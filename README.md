@@ -89,8 +89,8 @@ Each script follows the July script with the same number. Its outputs carry the 
 
 | File | Description |
 |------|-------------|
-| *Full_dry_Kremetart_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Kremetart (`Class`: 1 = baobab). |
-| *Full_dry_mapungubwe_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Mapungubwe (`Class`: 1 = baobab). |
+| *Full_dry_Kremetart_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Kremetart. |
+| *Full_dry_mapungubwe_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Mapungubwe. |
 | *february_kremetart_tree_polygons.gpkg* | Crown polygons digitised on the February image at Kremetart. |
 | *Kremetart_Negatives_Updated_2026.csv* | Negative examples (non-baobab look-alikes) at Kremetart (latitude and longitude). |
 | *Mapungubwe_Negatives_October_2026.xlsx* | Negative examples (non-baobab look-alikes) at Mapungubwe (latitude and longitude). |

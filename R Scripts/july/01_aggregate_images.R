@@ -1,5 +1,5 @@
 # =============================================================================
-# 01_aggregate_imagery.R
+# 01_aggregate_imagery
 # Purpose : Writes each site's pan-sharpened 8-band WorldView-3 image at
 #           0.3 m (a lossless copy) and at 0.9, 2.7 and 8.1 m (3 x 3 means,
 #           three times) into one imagery folder, and records per-band
