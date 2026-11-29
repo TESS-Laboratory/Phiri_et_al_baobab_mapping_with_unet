@@ -16,75 +16,137 @@ Contact Chafika Phiri at EMAIL: cp844@exeter.ac.uk
 
 ## Project overview
 
-The main aim of this study was to test and evaluate deep learning (U-Net) and satellite imagery to map baobab tree distribution across heterogeneous landscapes.
+This study tests how well a deep-learning model (U-Net) can map individual African baobab trees (*Adansonia digitata*) from very-high-resolution satellite imagery across contrasting savanna landscapes.
 
-We trained a U-Net deep learning model and evaluated its performance across two contrasting sites in South Africa: Kremetart Game Farm in the Soutpansberg and Mapungubwe National Park in Limpopo.
+We trained and evaluated the U-Net at two sites in Limpopo, South Africa: Kremetart Game Farm in the Soutpansberg and Mapungubwe National Park. The imagery is pan-sharpened 8-band WorldView-3 at 0.3 m, aggregated to 0.9, 2.7 and 8.1 m by averaging 3 × 3 blocks of pixels three times in succession. Reference crowns were digitised manually using field-validated GPS locations of baobabs in QGIS.
 
-We used fine-resolution WorldView-3 satellite imagery and 613 field-validated GPS locations of baobab trees to assess detection performance across multiple spatial resolutions 0.3 m, 0.9 m, 2.7 m, and 8.1 m.
+The analysis answers five questions:
+
+(i) Does baobab detection performance vary with imagery spatial grain? 
+(ii) Does crown size influence detection at different spatial grain? 
+(iii) Does adding leaf-on imagery to leaf-off imagery improve detection? 
+(iv) Does detection differ between agricultural land, game reserve and national park? 
+(v) Can a model trained on one site perform equally well at another site? 
+
+All models use spatial block cross-validation: 1 km blocks are assigned to five folds. For each outer fold, one fold is held out for testing, with its imagery hidden. The next fold is used for validation, and the other three for training. Accuracy is assessed at object level (precision, recall and F1-score, one-to-one matching of predicted and reference crowns)
 
 ---
 
 ## Repository contents
 
-This repository contains the following folders:
-
 ### Scripts
+
+#### Image pre-processing
 
 | Script | Description |
 |---------|-------------|
-| *01a_image_mosaicking_coregistration_masking.qmd* | Mosaics, co-registration, and cloud/shadow masking.|
-| *01b_gdal_pansharpening.txt* | Command lines used in gdal for pansharpening the imagery.|
-| *02_image_rescalling_and_resampling.R* | Stacks, rescales imagery to 8-bit, and resamples to four spatial grains (0.3, 0.9, 2.7, 8.1 m).|
-| *03_image_and_masks_patch extraction.R* | Extracts 256×256 image and mask patches for U-Net training.|
-| *04a_U_Net_model_training_kremetart_feb.R* | Trains the U-Net on Kremetart February (wet-season) imagery.|
-| *04b_U_Net_model_training_july.R* | Trains the U-Net on July (dry-season) imagery.|
-| *04c_U_Net_model_training_kremetart_feb_july.R* | Trains the U-Net on the combined Kremetart February+July (16-bands).|
-| *05_model_prediction.R* | Runs a trained model over a full landscape images and produces predictions.|
-| *06_performance_evaluation_on_each_site.R* | Matches predicted and reference crowns and calculates precision, recall and F1 for each site.|
-| *07_results_plots_and_visualisation.R* | Produces manuscript figures and supplementary outputs.|
+| *01a_gdal_mosaicking_pansharpening.txt* | GDAL command lines used to mosaics the scenes and pan-sharpen the multispectral bands to 0.3 m. |
+| *01b_cloud_masking_co-registration.qmd* | Co-registers the February scene to the July scene (RStoolbox) and masks clouds and cloud shadows (OmniCloudMask). |
+
+
+#### Main analysis: leaf-off (July) imagery, both sites
+
+| Script | Description |
+|---------|-------------|
+| *01_aggregate_images.R* | resamples 0.3 m to  0.9, 2.7 and 8.1 m versions. |
+| *02_prepare_reference_trees.R* | Cleans the crown polygons and negative points, defines the visited area, builds spatial blocks and assigns them to five folds. |
+| *03_creating_patches.R* | Cuts 256 × 256 pixel chips at every grain. |
+| *04a_Train_a_model.R* | Trains one U-Net per grain. |
+| *04b_tune_threshold.R* | Chooses, for each grain, the probability threshold (0.30–0.90). |
+| *05_out_of_fold_prediction.R* | Predicts the visited area so that every pixel comes from the model whose training excluded it, giving one map of unseen predictions per grain. |
+| *06_evaluate.R* | Extracts predicted crowns, matches them one-to-one with reference crowns and calculates precision, recall, F1-score, overall and by fold. |
+| *07_landscape_prediction.R* | Maps baobabs over each full landscape using the mean probability of the five fold models. |
+
+#### Seasonality: Kremetart leaf-on (February) and leaf-off + leaf-on (July + February imagery)
+
+Each script follows the July script with the same number. Its outputs carry the prefix `february_` or `feb_july_16_band_`, so the July outputs are not overwritten.
+
+| Script | Description |
+|---------|-------------|
+| *01_aggregate_images_february.R* to *07_landscape_prediction_february.R* | The same seven steps for the Kremetart February (wet-season) 8-band image, using crowns digitised on the February image. |
+| *01_aggregate_images_feb_july_16_band.R* to *07_landscape_prediction_feb_july_16_band.R* | The same seven steps for a 16-band stack of the Kremetart July (bands 1–8) and February (bands 9–16) images. February is placed on the July pixel grid, and July crowns and folds are used. |
+
+#### Transfer between sites (0.9 m, July)
+
+| Script | Description |
+|---------|-------------|
+| *01_prepare_transfer.R* | Defines four runs: within-site at Kremetart and at Mapungubwe, and transfer from each site to the other. |
+| *02_train_transfer.R* | Trains five U-Nets per training site, on that site's chips only (same network and settings as script 04a). |
+| *03_tune_threshold_transfer.R* | Chooses each training site's probability threshold on its own validation folds. |
+| *04_predict_transfer.R* | Predicts each test site: out-of-fold for within-site runs, and the mean of the five models of the other site for transfer runs. |
+| *05_evaluate_transfer.R* | Scores the four runs. |
+
+
+#### Figures and maps 
+
+| Script | Description |
+|---------|-------------|
+| *08_figures.R* | Produces the manuscript figures. |
+| *09_prediction_maps.R* | Produces supplementary maps of predicted baobabs at 0.9 m for each site. |
 
 
 ### Data
 
 | File | Description |
 |------|-------------|
-| *Kremetart_Tree_Polygons.gpkg* | Training polygons from Kremetart.|
-| *Mapungubwe_Tree_Polygons.gpkg* | Training polygons from Mapungubwe.|
-| *Kremetart_negatives_examples.gpkg* | Negative examples from Kremetart.|
-| *Mapungubwe_Non_baobab_points.gpkg* | Negative examples from Mapungubwe.|
+| *Full_dry_Kremetart_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Kremetart (`Class`: 1 = baobab). |
+| *Full_dry_mapungubwe_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Mapungubwe (`Class`: 1 = baobab). |
+| *february_kremetart_tree_polygons.gpkg* | Crown polygons digitised on the February image at Kremetart. |
+| *Kremetart_Negatives_Updated_2026.csv* | Negative examples (non-baobab look-alikes) at Kremetart (latitude and longitude). |
+| *Mapungubwe_Negatives_October_2026.xlsx* | Negative examples (non-baobab look-alikes) at Mapungubwe (latitude and longitude). |
 
-The image patches have been shared at **Zenodo**. However, the original satellite imagery are subject to the terms of the licence from the European Space Agency (ESA) and are therefore not included in this dataset.
+The image patches are shared on **Zenodo**. The original satellite imagery is subject to the terms of the licence from the European Space Agency (ESA) and is therefore not included.
 
 ---
 
 ## Getting started
 
-Clone this repository and review the project overview and repository structure before running the analysis. 
+Clone this repository and read the project overview and repository structure before running the analysis.
 
-TESS Lab projects typically use [renv](https://rstudio.github.io/renv/) to record package dependencies and software versions. 
-Where an renv.lock file is included, restore the project environment before running any analyses:
+Each script sets the project folder at the top with `setwd()`. Change this path to your own project folder before running it. All other paths are relative to that folder (`Data/`, `models/`, `outputs/`).
+
+TESS Lab projects typically use [renv](https://rstudio.github.io/renv/) to record package dependencies and software versions. Where an `renv.lock` file is included, restore the project environment before running any analyses:
+
 ```r
 renv::restore()
 ```
 
+Training uses the `torch` package for R. A GPU is strongly recommended.
+
 ## Running the analysis
 
-The scripts should be run in this order:
+Run the scripts in this order. Each script lists, in its header, the files it reads and the scripts that produce them.
 
-1. *01a_image_mosaicking_coregistration_masking.qmd*
-2. *01b_gdal_pansharpening.txt*
-3. *03_image_and_masks_patch extraction.R*
-4. *04a_U_Net_model_training_kremetart_feb.R*
-5. *04b_U_Net_model_training_kremetart_july.R*
-6. *04c_U_Net_model_training_kremetart_feb_july.R*
-6. *05_model_prediction.R*
-5. *06_performance_evaluation_on_each_site.R*
-6. *07_results_plots_and_visualisation.R*
+1. **Pre-processing**
+   - *01a_gdal_mosaicking_pansharpening.txt*
+   - *01b_cloud_masking_co-registration.qmd*
+2. **Main analysis (July, leaf-off)**
+   - *01_aggregate_images.R*
+   - *02_prepare_reference_trees.R*
+   - *03_creating_patches.R*
+   - *04a_Train_a_model.R*
+   - *04b_tune_threshold.R*
+   - *05_out_of_fold_prediction.R*
+   - *06_evaluate.R*
+   - *07_landscape_prediction.R*
+3. **February (leaf-on):** as for the July scripts *01* to *07*, with the suffix *_february*.
+4. **July + February (leaf-off + leaf-on, 16 bands):** as for the July scripts *01* to *07*, with the suffix *_feb_july_16_band*.
+5. **Transfer between sites**
+   - *01_prepare_transfer.R*
+   - *02_train_transfer.R*
+   - *03_tune_threshold_transfer.R*
+   - *04_predict_transfer.R*
+   - *05_evaluate_transfer.R*
+6. **Figures**
+   - *08_manuscript_figures.R*
+   - *09_prediction_maps.R*
 
 ---
 
 
 ## Acknowledgements
 
-We gratefully acknowledge financial support from Few and Far Collection within the Oppenheimer Programme in African Landscape Systems (OPALS) (https://opals-exeter.org/), which enabled this research. We sincerely thank landowners at Kremetart, Wild Estate WE (PTY) Ltd, ZZ2, Francois Pauer, and South African National Parks (SANParks) for granting access and permission to conduct fieldwork. We thank Alan Nare and Tapiwa Gumbo for their support during data collection. We also thank Oscar Hountondji, Remy Vandaele, and Scott Barningham for their valuable insights during the development and implementation of the of U-Net modelling workflow.
+We gratefully acknowledge financial support from Few and Far Collection within the Oppenheimer Programme in African Landscape Systems (OPALS) (https://opals-exeter.org/), which enabled this research. We sincerely thank landowners at Kremetart, Bahiti Nature Reserve, ZZ2, Francois Pauer, and South African National Parks (SANParks) for granting access and permission to conduct fieldwork. We thank Alan Nare and Tapiwa Gumbo for their support during data collection. We also thank Oscar Hountondji, Remy Vandaele, and Scott Barningham for their valuable insights during the development and implementation of the of U-Net modelling workflow.
+
+We would also like to thank the European Space Agency (ESA) for providing the WorldView-3 satellite imagery under the Third-Party Missions Licence, granted through project proposal PP0100566 (25EUSI-0921).
 
