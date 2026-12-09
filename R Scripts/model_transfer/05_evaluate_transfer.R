@@ -12,15 +12,15 @@ library(terra)
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 settings <- list(
   resolution    = 0.9,                               # the one spatial grain of this experiment (m)
   sites         = c("kremetart", "mapungubwe"),      # each site is used once as the training site
   folder_transfer_data   = file.path("Data", "transfer"),
   folder_transfer_models = file.path("models", "transfer"),
   folder_transfer_out    = file.path("outputs", "transfer"),
-  probability_threshold = 0.5,                       # replaced by the training site's tuned value (T3)
-  min_object_area_m2    = 3,                         # as script 06
+  probability_threshold = 0.5,                       
+  min_object_area_m2    = 3,                         
   tile_pixels           = 2048L
 )
 

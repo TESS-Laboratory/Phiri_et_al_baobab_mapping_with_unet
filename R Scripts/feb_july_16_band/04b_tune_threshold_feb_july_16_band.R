@@ -11,7 +11,8 @@ library(torch)
 library(coro)
 
 # --- Settings for this step ---------------------------------------------------
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+
+here::here() 
 prefix <- "feb_july_16_band_"                              # added to every product name
 settings <- list(
   thresholds    = seq(0.30, 0.90, by = 0.05),        # candidate probability thresholds (as in the July run)

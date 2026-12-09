@@ -17,7 +17,7 @@ library(terra)
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 settings <- list(
   resolution    = 0.9,                               # the one spatial grain of this experiment (m)
   sites         = c("kremetart", "mapungubwe"),      # each site is used once as the training site

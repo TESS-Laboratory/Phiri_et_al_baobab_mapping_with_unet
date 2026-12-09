@@ -10,18 +10,18 @@
 #           crowns). 
 # =============================================================================
 
-library(terra)                                       # vectors and rasters
-library(readxl)                                      # reads an Excel file of negatives
+library(terra)                                       
+library(readxl)                                      
 
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 prefix <- "february_"                                # added to every product name
 settings <- list(
-  polygons = c(                                      # February crowns; column 'Class': 1 = baobab, 2 = other
+  polygons = c(                                      
     kremetart = file.path("Data", "tree_polygons",
-                          "february_kremetart_tree_polygons.gpkg")), # <- SET to your February file name
+                          "february_kremetart_tree_polygons.gpkg")), 
   negatives = list(                                  # February negatives (CSV or Excel, Latitude/Longitude);
     kremetart = NULL),                               # NULL: reuse the July negatives of this site
   class_field   = "Class",                           # attribute holding the class code

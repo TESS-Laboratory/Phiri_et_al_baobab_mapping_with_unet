@@ -13,7 +13,7 @@ library(terra)
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 prefix <- "february_"                              # added to every product name
 settings <- list(
   patch_size = 256L,                                 # pixels per side, at every resolution

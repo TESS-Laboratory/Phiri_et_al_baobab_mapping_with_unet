@@ -16,7 +16,8 @@
 library(terra)                                       # vectors and rasters
 
 # --- Settings for this step ---------------------------------------------------
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+
+here::here() 
 prefix <- "feb_july_16_band_"                                # added to every product name
 settings <- list(
   folder_ref     = file.path("Data", "reference"),

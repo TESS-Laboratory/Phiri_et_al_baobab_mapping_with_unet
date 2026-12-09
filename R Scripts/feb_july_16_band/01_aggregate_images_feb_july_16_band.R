@@ -16,7 +16,7 @@ library(terra)                                       # raster reading, writing a
 
 # --- Setup
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 
 prefix <- "feb_july_16_band_"                        # added to every product name
 wv3_bands <- c("coastal", "blue", "green", "yellow", # WorldView-3 multispectral band order

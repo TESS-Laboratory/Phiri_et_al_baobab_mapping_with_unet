@@ -11,12 +11,12 @@
 #           statistics used later to standardise the network inputs.
 # =============================================================================
 
-library(terra)                                       # raster reading, writing and aggregation
+library(terra)                                       
 
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/")
+here::here()
 prefix <- "february_"                                # added to every product name
 settings <- list(
   images = c(                                        # the February image (Kremetart only)
@@ -87,20 +87,20 @@ block_mean_3x3 <- function(m) {
 }
 
 # -----------------------------------------------------------------------------
-# keep_off_nodata(): a rounded mean that happens to equal the NoData value
+# A rounded mean that happens to equal the NoData value
 # would be read back as empty; it is moved one step into the valid range.
 # -----------------------------------------------------------------------------
 keep_off_nodata <- function(values, nodata_value) {
-  step <- if (nodata_value <= 0) 1 else -1           # NoData at the bottom (0) or top (e.g. 65535)
+  step <- if (nodata_value <= 0) 1 else -1           
   values[!is.na(values) & values == nodata_value] <- nodata_value + step
   values
 }
 
-# write_options(): tiled, lossless, large-file-safe GeoTIFF
+
 write_options <- function(settings) {
-  c("COMPRESS=DEFLATE", "PREDICTOR=2", "TILED=YES",  # PREDICTOR=2 shrinks integer imagery
+  c("COMPRESS=DEFLATE", "PREDICTOR=2", "TILED=YES",  
     paste0("BLOCKXSIZE=", settings$tile_size), paste0("BLOCKYSIZE=", settings$tile_size),
-    "BIGTIFF=IF_SAFER")                              # files over 4 GB need BigTIFF
+    "BIGTIFF=IF_SAFER")                              
 }
 
 # -----------------------------------------------------------------------------

@@ -18,7 +18,7 @@ library(torch)
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 prefix <- "february_"                              # added to every product name
 settings <- list(
   window_core       = 512L,                          # pixels kept from each prediction window
@@ -142,7 +142,7 @@ load_models <- function(model_catalogue, resolution, device) {
 
 # -----------------------------------------------------------------------------
 # run_model(): probabilities for a batch of windows.
-# batch is an R array (windows x 3 x height x width), already scaled.
+# batch is an R array (windows x bands x height x width; 8 or 16 bands), already scaled.
 # Returns an R array (windows x height x width) of values 0-1.
 # -----------------------------------------------------------------------------
 run_model <- function(model, batch, device) {

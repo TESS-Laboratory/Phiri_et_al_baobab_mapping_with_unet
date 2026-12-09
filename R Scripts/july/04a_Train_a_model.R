@@ -12,7 +12,7 @@ library(coro)                                        # loop() over data loaders
 
 # --- Setup
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder 
+here::here() # project folder 
 
 settings <- list(
   base_filters   = 32L,                              

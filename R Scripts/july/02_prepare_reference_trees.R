@@ -10,7 +10,7 @@ library(readxl)                                      # reads the Excel file of n
 
 # --- Setup
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder 
+here::here() 
 
 settings <- list(
   polygons = c(                                      
@@ -28,7 +28,7 @@ settings <- list(
   visited_buffer_m = 100,                            # without a file: ground within 100 m of any
   # recorded crown or negative counts as visited
   folds         = 5L,                                # k in k-fold cross-validation
-  block_size_m  = 1000,                              # block side; larger than spatial autocorrelation range
+  block_size_m  = 1000,                              # block side in metres
   seed          = 2026L,                             # base seed, passed on to scripts 03 and 04
   folder_ref    = file.path("Data", "reference"),
   folder_outputs = "outputs"

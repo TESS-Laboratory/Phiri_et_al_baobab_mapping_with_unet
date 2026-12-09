@@ -14,7 +14,7 @@ library(coro)
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() # project folder (same in every script)
 settings <- list(
   resolution    = 0.9,                               # the one spatial grain of this experiment (m)
   sites         = c("kremetart", "mapungubwe"),      # each site is used once as the training site
@@ -37,7 +37,7 @@ settings <- list(
 )
 
 # =============================================================================
-# Functions: the U-Net (Ronneberger et al., 2015)
+# Functions
 #   Encoder: convolutions learn local patterns; pooling halves the image so
 #   deeper layers see wider context (crown shape, shadow, open ground).
 #   Decoder: up-sampling restores full resolution. Skip connections return

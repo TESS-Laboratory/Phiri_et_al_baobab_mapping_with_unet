@@ -5,18 +5,27 @@
 #           trained on it). Metrics:
 #             precision, recall, F1-score : object level (crowns)
 #             IoU                         : pixel level (baobab class)
+#           Recall is also given by source of the reference crowns:
+#             before_validation : crowns recorded before the field validation
+#             after_validation  : crowns added after visiting model predictions
 # =============================================================================
 
-library(terra)
+
+library(dplyr)   
+library(terra)   
+library(sf)      
 
 # --- Settings for this step ---------------------------------------------------
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+
+here::here() 
 settings <- list(
-  probability_threshold = 0.5,                       # default; replaced per resolution by the tuned
-  # value from script 04b when that file exists
+  probability_threshold = 0.5,                       # default; replaced per resolution by the tuned 04b script
   min_object_area_m2    = 3,                         # predicted objects smaller than this are dropped
   tile_pixels           = 2048L,                     # tile size for pixel counting (memory)
-  folder_eval           = file.path("outputs", "evaluation")
+  folder_eval           = file.path("outputs", "evaluation"),
+  crown_polygons        = c(                         # crown polygons with a 'source' field: July crowns, both sites (script 02 inputs)
+    kremetart  = file.path("Data", "tree_polygons", "Full_dry_Kremetart_tree_polygons_Updated_2026.gpkg"),
+    mapungubwe = file.path("Data", "tree_polygons", "Full_dry_mapungubwe_tree_polygons_Updated_2026.gpkg"))
 )
 
 # =============================================================================
@@ -190,6 +199,40 @@ iou_from <- function(counts) {
   sum(counts$true_pos) / max(sum(counts$true_pos + counts$false_pos + counts$false_neg), 1)
 }
 
+# -----------------------------------------------------------------------------
+# read_labelled_crowns(): the baobab (Class 1) crowns of every site in 'files'
+# with their 'source' field, in the coordinate system 'crs_metres', as one
+# layer. 'source' is "before_validation" or "after_validation".
+# -----------------------------------------------------------------------------
+read_labelled_crowns <- function(files, crs_metres) {
+  layers <- lapply(names(files), function(site) {
+    x <- st_read(files[[site]], quiet = TRUE)                   # one site's crown polygons
+    x <- st_transform(x[x$Class %in% 1, "source"], crs_metres)  # baobabs only, source field only
+    x$site <- site                                              # site name, for checking
+    x
+  })
+  do.call(rbind, layers)                                        # all sites in one layer
+}
+
+# -----------------------------------------------------------------------------
+# source_of_reference_crowns(): the source of each reference crown written by
+# script 02, taken from the labelled crown that contains a point inside it.
+# st_point_on_surface() is used rather than the centroid because the centroid
+# of an irregular crown can fall outside the crown.
+# -----------------------------------------------------------------------------
+source_of_reference_crowns <- function(crowns_file, polygon_files) {
+  crowns   <- st_read(crowns_file, quiet = TRUE)                # reference crowns (script 02)
+  labelled <- read_labelled_crowns(polygon_files, st_crs(crowns))  # same coordinate system
+  st_agr(crowns) <- "constant"                                  # crown_id holds for every point of a crown
+  centres  <- st_point_on_surface(crowns["crown_id"])           # one point inside each crown
+  hit <- st_join(centres, labelled["source"], join = st_within) # source of the labelled crown containing it
+  hit <- hit[!duplicated(hit$crown_id), ]                       # one row per crown if labelled crowns overlap
+  st_drop_geometry(hit)[, c("crown_id", "source")]              # table: crown_id, source
+}
+
+# detected_share(): share of crowns detected (recall); NA when there are no crowns
+detected_share <- function(matched) if (length(matched) > 0) mean(matched) else NA_real_
+
 # =============================================================================
 # Main
 # =============================================================================
@@ -197,7 +240,8 @@ terraOptions(progress = 0)
 dir.create(settings$folder_eval, recursive = TRUE, showWarnings = FALSE)
 
 oof       <- read.csv(file.path("outputs", "out_of_fold", "oof_catalogue.csv"))  # script 05
-crowns    <- vect(file.path("Data", "reference", "crowns.gpkg"))                 # script 02
+crowns_file <- file.path("Data", "reference", "crowns.gpkg")  # reference crowns (script 02)
+crowns    <- vect(crowns_file)
 negatives <- vect(file.path("Data", "reference", "negatives.gpkg"))
 areas     <- vect(file.path("Data", "reference", "visited_area.gpkg"))
 blocks    <- read.csv(file.path("Data", "reference", "blocks.csv"))
@@ -265,9 +309,24 @@ for (metric in c("precision", "recall", "f1", "iou")) {  # spread across folds
   names(spread)[3] <- paste0(metric, "_fold_sd")
   scores <- merge(scores, spread, by = c("resolution", "site"))
 }
+# --- Recall by source of the reference crowns -------------------------------
+trees <- left_join(trees, source_of_reference_crowns(crowns_file, settings$crown_polygons),
+                   by = "crown_id")                             # adds 'source' to every crown row
+message(sum(is.na(trees$source)), " crown rows without a source (check these)")
+by_source <- trees |>
+  group_by(resolution, site) |>                                 # one row per site and grain
+  summarise(crowns_before = sum(source %in% "before_validation"),
+            recall_before = detected_share(matched[source %in% "before_validation"]),
+            crowns_after  = sum(source %in% "after_validation"),
+            recall_after  = detected_share(matched[source %in% "after_validation"]),
+            .groups = "drop")
+scores <- scores |>
+  left_join(by_source, by = c("resolution", "site")) |>         # source columns beside the scores
+  mutate(recall_difference = recall_before - recall)            # negative = recall falls without the after-validation crowns
+
 num <- sapply(scores, is.numeric)
 scores[num] <- lapply(scores[num], round, 3)
-print(scores[, c("resolution", "site", "precision", "recall", "f1", "iou")])
+print(scores[, c("resolution", "site", "precision", "recall", "recall_before", "f1", "iou")])
 print(negs)
 
 write.csv(scores,  file.path(settings$folder_eval, "scores.csv"), row.names = FALSE)

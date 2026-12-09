@@ -10,7 +10,7 @@ library(terra)                                       # raster reading, writing a
 
 # --- Setup 
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # my workstation folder
+here::here() 
 
 settings <- list(
   images = c(                                        # one 0.3 m pan-sharpened 8-band image per site

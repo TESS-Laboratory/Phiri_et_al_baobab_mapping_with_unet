@@ -17,7 +17,7 @@ library(terra)                                       # imagery, vectors and map 
 
 # --- setup ---------------------------------------------------
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder (same in every script)
+here::here() 
 settings <- list(
   resolution     = 0.9,                              # pixel size mapped (m)
   sites          = c(kremetart = "Kremetart", mapungubwe = "Mapungubwe"), # file name -> printed name
@@ -31,10 +31,10 @@ settings <- list(
   colours        = c(true_pos = "#FFFF00", false_pos = "#FF00FF", false_neg = "#FF0000",
                      dots = "#FFFF00", box = "#FF0000"),
   font_family    = "Arial",
-  text_size_pt   = 9,                                # body text of the map (Elsevier minimum 7 pt)
-  width_mm       = 190,                              # full page width
+  text_size_pt   = 9,                                
+  width_mm       = 190,                              
   height_mm      = 235,
-  dpi            = 600,                              # combination art: Elsevier minimum 500 dpi
+  dpi            = 600,                              
   folder_figures = file.path("outputs", "figures")
 )
 
@@ -247,7 +247,7 @@ for (site in names(settings$sites)) {
     settings$zoom_size_m[["width"]], settings$zoom_size_m[["height"]],
     zoom_counts$true_pos, zoom_counts$false_pos, zoom_counts$false_neg)
   
-  # TIFF (LZW) and PNG: the figure only; the caption goes in the supplementary text
+  # TIFF (LZW) and PNG
   grDevices::tiff(paste0(base, ".tif"), width = settings$width_mm, height = settings$height_mm,
                   units = "mm", res = settings$dpi, type = "cairo", compression = "lzw", bg = "white")
   draw_map(layers, settings)
@@ -256,7 +256,7 @@ for (site in names(settings$sites)) {
                  units = "mm", res = settings$dpi, type = "cairo", bg = "white")
   draw_map(layers, settings)
   grDevices::dev.off()
-  # PDF: self-contained supplementary page with the caption under the map
+  # PDF
   grDevices::cairo_pdf(paste0(base, ".pdf"), width = settings$width_mm / 25.4,
                        height = (settings$height_mm + 45) / 25.4, bg = "white")
   draw_map(layers, settings, caption = caption)

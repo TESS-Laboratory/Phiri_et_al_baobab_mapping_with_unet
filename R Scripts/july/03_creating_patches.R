@@ -8,7 +8,7 @@ library(terra)
 
 # --- Setup
 
-setwd("~/Chafika/Phiri_et_al_baobab_mapping_with_unet/October_2026/") # project folder 
+here::here()  
 
 settings <- list(
   patch_size = 256L,                                 
