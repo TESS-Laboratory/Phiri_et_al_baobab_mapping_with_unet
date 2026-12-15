@@ -22,11 +22,11 @@ We trained and evaluated the U-Net at two sites in Limpopo, South Africa: Kremet
 
 The analysis answers five questions:
 
-(i) Does baobab detection performance vary with imagery spatial grain? 
-(ii) Does crown size influence detection at different spatial grain? 
-(iii) Does adding leaf-on imagery to leaf-off imagery improve detection? 
-(iv) Does detection differ between agricultural land, game reserve and national park? 
-(v) Can a model trained on one site perform equally well at another site? 
+(i) Does baobab detection vary with spatial grain? 
+(ii) Does adding leaf-on imagery to leaf-off imagery improve detection? 
+(iii) Does crown size influence detection at different spatial grains?  
+(iv) Does detection differ between environmental settings? 
+(v) Does a model trained at one site perform equally well at another?  
 
 All models use spatial block cross-validation: 1 km blocks are assigned to five folds. For each outer fold, one fold is held out for testing, with its imagery hidden. The next fold is used for validation, and the other three for training. Accuracy is assessed at object level (precision, recall and F1-score, one-to-one matching of predicted and reference crowns)
 
@@ -40,7 +40,7 @@ All models use spatial block cross-validation: 1 km blocks are assigned to five 
 
 | Script | Description |
 |---------|-------------|
-| *01a_gdal_mosaicking_pansharpening.txt* | GDAL command lines used to mosaics the scenes and pan-sharpen the multispectral bands to 0.3 m. |
+| *01a_gdal_mosaicking_pansharpening.ps1* | GDAL command lines used to mosaics the scenes and pan-sharpen the multispectral bands to 0.3 m. |
 | *01b_cloud_masking_co-registration.qmd* | Co-registers the February scene to the July scene (RStoolbox) and masks clouds and cloud shadows (OmniCloudMask). |
 
 
