@@ -88,6 +88,17 @@ Each script follows the July script with the same number. Its outputs carry the 
 
 ### Data
 
+#### land_use
+
+| File | Description |
+|------|-------------|
+| *game_reserve_evaluation.gpkg* | polygon outlining the nature reserve land-use type at Kremetart. |
+| *Irrigated_landscapes_evaluation.gpkg* | polygon outlining the agricultural land-use type at Kremetart. |
+| *Mapungubwe_Evaluation_Site.gpkg* | polygon outlining the national park land-use type at Mapungubwe. |
+
+
+#### tree_polygons
+
 | File | Description |
 |------|-------------|
 | *Full_dry_Kremetart_tree_polygons_Updated_2026.gpkg* | Crown polygons digitised on the July image at Kremetart. |
