@@ -28,7 +28,7 @@ The analysis answers five questions:
 (iv) Does detection differ between environmental settings? 
 (v) Does a model trained at one site perform equally well at another?  
 
-All models use spatial block cross-validation: 1 km blocks are assigned to five folds. For each outer fold, one fold is held out for testing, with its imagery hidden. The next fold is used for validation, and the other three for training. Accuracy is assessed at object level (precision, recall and F1-score, one-to-one matching of predicted and reference crowns)
+All models use spatial block cross-validation. For each outer fold, one fold is held out for testing, with its imagery hidden. The next fold is used for validation, and the other three for training. Accuracy is assessed at object level (precision, recall and F1-score, one-to-one matching of predicted and reference crowns)
 
 ---
 
