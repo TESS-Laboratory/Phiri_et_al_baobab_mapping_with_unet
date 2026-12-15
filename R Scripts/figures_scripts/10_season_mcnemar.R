@@ -1,9 +1,8 @@
 # =============================================================================
 # 10_season_mcnemar
 # Tests whether adding leaf-on (February) bands to leaf-off (July) bands
-# changes which baobabs are found at Kremetart, with McNemar's exact test,
-# and draws Figure S6. Both products are compared on the same reference
-# crowns: those that lie on valid pixels of the stacked image
+# changes which baobabs are found at Kremetart, with McNemar's exact test. Both 
+# products are compared on the same reference crowns
 # =============================================================================
 
 library(ggplot2)

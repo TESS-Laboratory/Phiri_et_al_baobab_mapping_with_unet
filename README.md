@@ -81,8 +81,9 @@ Each script follows the July script with the same number. Its outputs carry the 
 
 | Script | Description |
 |---------|-------------|
-| *08_figures.R* | Produces the manuscript figures. |
-| *09_prediction_maps.R* | Produces supplementary maps of predicted baobabs at 0.9 m for each site. |
+| *08_figure.R* | Produces the manuscript figures. |
+| *09_predicted_maps.R* | Produces supplementary maps of predicted baobabs at 0.9 m for each site. |
+| *10_season_mcnemar.R* | Produces supplementary figure of the Mcnemar test. |
 
 
 ### Data

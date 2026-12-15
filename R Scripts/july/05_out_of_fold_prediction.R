@@ -135,8 +135,6 @@ load_models <- function(model_catalogue, resolution, device) {
 
 # -----------------------------------------------------------------------------
 # run_model(): probabilities for a batch of windows.
-# batch is an R array (windows x bands x height x width; 8 or 16 bands), already scaled.
-# Returns an R array (windows x height x width) of values 0-1.
 # -----------------------------------------------------------------------------
 run_model <- function(model, batch, device) {
   x <- torch_tensor(batch, dtype = torch_float())$to(device = device)
