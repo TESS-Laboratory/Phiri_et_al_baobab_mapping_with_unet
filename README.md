@@ -214,7 +214,7 @@ TESS Lab projects typically use [renv](https://rstudio.github.io/renv/) to recor
 renv::restore()
 ```
 
-Training uses the `torch` package `version 0.17.0` for R. A GPU is strongly recommended.
+Training uses the `torch` package `version 0.17.0` in R 4.6.0. A GPU is strongly recommended.
 
 ## Running the analysis
 
