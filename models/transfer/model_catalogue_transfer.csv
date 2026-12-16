@@ -1,0 +1,11 @@
+"train_site","resolution","fold","path","validation_fold","training_folds","training_chips","validation_chips","training_baobab_chips","positive_weight","best_epoch","best_validation_iou","best_validation_precision","best_validation_recall","best_validation_f1","seed","held_out_imagery_hidden","bands"
+"kremetart",0.9,1,"models/transfer/kremetart_0.9m/unet_fold_1.pt",2,"3 4 5",429,140,309,20,36,0.536829678625986,0.699621995701354,0.697620101010681,0.698619614251519,7127,TRUE,8
+"kremetart",0.9,2,"models/transfer/kremetart_0.9m/unet_fold_2.pt",3,"1 4 5",445,153,312,20,50,0.500847173258324,0.70229451060122,0.635843926349393,0.667419284497821,7128,TRUE,8
+"kremetart",0.9,3,"models/transfer/kremetart_0.9m/unet_fold_3.pt",4,"1 2 5",437,173,310,20,42,0.382717749176893,0.565298507462687,0.542324429326389,0.553573206686206,7129,TRUE,8
+"kremetart",0.9,4,"models/transfer/kremetart_0.9m/unet_fold_4.pt",5,"1 2 3",420,168,306,20,69,0.546149992419299,0.643541784796067,0.783025153696029,0.706464437599258,7130,TRUE,8
+"kremetart",0.9,5,"models/transfer/kremetart_0.9m/unet_fold_5.pt",1,"2 3 4",409,157,297,20,47,0.535225887843027,0.692082308828362,0.702515976045979,0.697260112770782,7131,TRUE,8
+"mapungubwe",0.9,1,"models/transfer/mapungubwe_0.9m/unet_fold_1.pt",2,"3 4 5",343,127,296,20,44,0.695029245589924,0.799050475906971,0.842244999758637,0.820079355442663,7227,TRUE,8
+"mapungubwe",0.9,2,"models/transfer/mapungubwe_0.9m/unet_fold_2.pt",3,"1 4 5",352,124,295,20,49,0.62976328655341,0.782689281342892,0.763211962591326,0.772827921391235,7228,TRUE,8
+"mapungubwe",0.9,3,"models/transfer/mapungubwe_0.9m/unet_fold_3.pt",4,"1 2 5",342,126,299,20,36,0.780162491536899,0.848652231551038,0.906252457727094,0.876507055109725,7229,TRUE,8
+"mapungubwe",0.9,4,"models/transfer/mapungubwe_0.9m/unet_fold_4.pt",5,"1 2 3",350,126,301,20,24,0.680804852314166,0.80808554269811,0.812112201261565,0.810093868276047,7230,TRUE,8
+"mapungubwe",0.9,5,"models/transfer/mapungubwe_0.9m/unet_fold_5.pt",1,"2 3 4",346,148,290,20,45,0.638377411292961,0.690654796872882,0.893998479146762,0.779280044869725,7231,TRUE,8

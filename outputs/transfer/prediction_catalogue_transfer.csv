@@ -1,0 +1,5 @@
+"train_site","test_site","run","resolution","path"
+"kremetart","kremetart","within_site",0.9,"outputs/transfer/kremetart_on_kremetart_probability.tif"
+"kremetart","mapungubwe","transfer",0.9,"outputs/transfer/kremetart_on_mapungubwe_probability.tif"
+"mapungubwe","kremetart","transfer",0.9,"outputs/transfer/mapungubwe_on_kremetart_probability.tif"
+"mapungubwe","mapungubwe","within_site",0.9,"outputs/transfer/mapungubwe_on_mapungubwe_probability.tif"

@@ -1,0 +1,2 @@
+"patch_size","folds","seed","bands","band_names","input_scaling"
+256,5,2026,8,"coastal blue green yellow red red_edge nir1 nir2","(value - band mean) / band sd, per resolution; empty pixels = 0"

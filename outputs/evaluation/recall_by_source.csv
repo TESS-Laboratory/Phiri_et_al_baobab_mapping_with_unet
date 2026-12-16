@@ -1,0 +1,17 @@
+"product","site","resolution","crowns_all","recall_all","crowns_before","recall_before","crowns_after","recall_after","recall_difference"
+"leaf_off","kremetart",0.3,473,0.734,433,0.748,40,0.575,0.015
+"leaf_off","kremetart",0.9,473,0.668,433,0.679,40,0.55,0.011
+"leaf_off","kremetart",2.7,473,0.522,433,0.55,40,0.225,0.027
+"leaf_off","kremetart",8.1,473,0.245,433,0.254,40,0.15,0.009
+"leaf_off","mapungubwe",0.3,439,0.938,191,0.885,248,0.98,-0.054
+"leaf_off","mapungubwe",0.9,439,0.932,191,0.869,248,0.98,-0.063
+"leaf_off","mapungubwe",2.7,439,0.884,191,0.827,248,0.927,-0.057
+"leaf_off","mapungubwe",8.1,439,0.647,191,0.56,248,0.714,-0.087
+"leaf_on","kremetart",0.3,463,0.516,418,0.526,45,0.422,0.01
+"leaf_on","kremetart",0.9,463,0.359,418,0.373,45,0.222,0.015
+"leaf_on","kremetart",2.7,463,0.186,418,0.199,45,0.067,0.013
+"leaf_on","kremetart",8.1,463,0.127,418,0.122,45,0.178,-0.005
+"stacked","kremetart",0.3,420,0.738,380,0.753,40,0.6,0.015
+"stacked","kremetart",0.9,420,0.655,380,0.682,40,0.4,0.027
+"stacked","kremetart",2.7,420,0.51,380,0.534,40,0.275,0.025
+"stacked","kremetart",8.1,420,0.255,380,0.258,40,0.225,0.003

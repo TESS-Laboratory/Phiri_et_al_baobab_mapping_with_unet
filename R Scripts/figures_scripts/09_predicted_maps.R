@@ -21,7 +21,7 @@ here::here()
 settings <- list(
   resolution     = 0.9,                              # pixel size mapped (m)
   sites          = c(kremetart = "Kremetart", mapungubwe = "Mapungubwe"), # file name -> printed name
-  figure_numbers = c(kremetart = 1, mapungubwe = 2), # Figure S1, Figure S2
+  figure_numbers = c(kremetart = 3, mapungubwe = 4), # Figure S3, Figure S4
   display_bands  = c(red = 5, green = 3, blue = 2),  # WorldView-3 true colour
   zoom_size_m    = c(width = 450, height = 300),     # size of the zoomed area
   zoom_centres   = list(),                           # optional fixed centres, e.g.

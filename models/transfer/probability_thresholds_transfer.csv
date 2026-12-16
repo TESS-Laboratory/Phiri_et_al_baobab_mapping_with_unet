@@ -1,0 +1,3 @@
+"train_site","resolution","probability_threshold","validation_iou","validation_precision","validation_recall"
+"kremetart",0.9,0.7,0.517712840255427,0.705707453519606,0.660259964049621
+"mapungubwe",0.9,0.65,0.685368737951176,0.806818877800161,0.819918750473114
