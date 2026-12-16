@@ -47,3 +47,56 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# =============================================================================
+# Analysis files: commit only smaller sized files
+# =============================================================================
+
+# RStudio preview of the README
+README.html
+
+# Imagery: licensed and several GB per site
+Data/imagery/
+
+# Data/reference: crowns, negatives, blocks, visited area and fold tables
+Data/reference/*
+!Data/reference/*.csv
+!Data/reference/*.gpkg
+
+# Data/patches: chip tables only, not the chips
+Data/patches/*
+!Data/patches/*.csv
+
+# Data/transfer: chip and band-statistics tables
+Data/transfer/*
+!Data/transfer/*.csv
+
+# models: CSV tables only, not the trained networks
+models/*
+!models/*.csv
+!models/transfer/
+models/transfer/*
+!models/transfer/*.csv
+
+# outputs: score tables, fold and chip tables, predicted crowns, figure data
+outputs/*
+!outputs/*.csv
+!outputs/evaluation/
+outputs/evaluation/*
+!outputs/evaluation/*.csv
+!outputs/evaluation/*objects_*.gpkg
+!outputs/transfer/
+outputs/transfer/*
+!outputs/transfer/*.csv
+!outputs/transfer/objects_*.gpkg
+!outputs/figures/
+outputs/figures/*
+!outputs/figures/*.csv
+
+# Safety net: never commit large binary files, wherever they are
+*.pt
+*.pth
+*.tif
+*.tiff
+*.rds
+*.pdf
