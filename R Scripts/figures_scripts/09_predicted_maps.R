@@ -247,11 +247,8 @@ for (site in names(settings$sites)) {
     settings$zoom_size_m[["width"]], settings$zoom_size_m[["height"]],
     zoom_counts$true_pos, zoom_counts$false_pos, zoom_counts$false_neg)
   
-  # TIFF (LZW) and PNG
-  grDevices::tiff(paste0(base, ".tif"), width = settings$width_mm, height = settings$height_mm,
-                  units = "mm", res = settings$dpi, type = "cairo", compression = "lzw", bg = "white")
-  draw_map(layers, settings)
-  grDevices::dev.off()
+  # PNG
+  
   grDevices::png(paste0(base, ".png"), width = settings$width_mm, height = settings$height_mm,
                  units = "mm", res = settings$dpi, type = "cairo", bg = "white")
   draw_map(layers, settings)
@@ -261,7 +258,7 @@ for (site in names(settings$sites)) {
                        height = (settings$height_mm + 45) / 25.4, bg = "white")
   draw_map(layers, settings, caption = caption)
   grDevices::dev.off()
-  message("written ", base, ".tif / .png / .pdf")
+  message("written ", base, ".png / .pdf")
 }
 
 write.csv(do.call(rbind, counts), file.path(settings$folder_figures, "map_zoom_counts.csv"), row.names = FALSE)

@@ -51,16 +51,12 @@ theme_journal <- function(settings) {
       plot.margin      = margin(6, 8, 6, 6))
 }
 
-# Saves a figure as PNG and LZW-compressed TIFF at settings$dpi, and as PDF.
+# Saves a figure as PNG at settings$dpi, and as PDF.
 
 save_figure <- function(plot, name, height_mm, settings) {
   base <- file.path(settings$folder_figures, name)
   grDevices::png(paste0(base, ".png"), width = settings$width_mm, height = height_mm, units = "mm",
                  res = settings$dpi, type = "cairo", bg = "white")
-  print(plot)
-  grDevices::dev.off()
-  grDevices::tiff(paste0(base, ".tif"), width = settings$width_mm, height = height_mm, units = "mm",
-                  res = settings$dpi, type = "cairo", compression = "lzw", bg = "white")
   print(plot)
   grDevices::dev.off()
   grDevices::cairo_pdf(paste0(base, ".pdf"), width = settings$width_mm / 25.4,
